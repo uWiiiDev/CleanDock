@@ -17,6 +17,8 @@ private final class DockIconDropState: ObservableObject {
 struct DockIconView: View {
     let item: DockAppItem
     let iconSize: CGFloat
+    let theme: DockTheme
+    let indicatorStyle: DockIndicatorStyle
     let scale: CGFloat
     let liftOffset: CGFloat
     let isHovered: Bool
@@ -73,12 +75,8 @@ struct DockIconView: View {
             .animation(.spring(response: 0.22, dampingFraction: 0.72), value: isDropTargeted)
             .animation(.easeInOut(duration: 0.14), value: isBeingDragged)
 
-            // Subtle running indicator dot below the icon
-            Circle()
-                .fill(item.isActive ? Color.white : Color.primary.opacity(0.8))
-                .frame(width: 4, height: 4)
-                .shadow(color: item.isActive ? Color.white.opacity(0.75) : .clear, radius: 2)
-                .opacity(item.isRunning ? 1 : 0)
+            // Subtle running indicator below the icon
+            runningIndicatorView
         }
         .frame(width: iconSize + 8)
         .overlay(alignment: .top) {
@@ -144,6 +142,31 @@ struct DockIconView: View {
                     dockManager.forceTerminateApp(item)
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var runningIndicatorView: some View {
+        let color = theme.indicatorColor(isActive: item.isActive)
+        let glow = item.isActive ? theme.indicatorGlowColor : .clear
+
+        switch indicatorStyle {
+        case .dot:
+            Circle()
+                .fill(color)
+                .frame(width: 4, height: 4)
+                .shadow(color: glow, radius: 2.5)
+                .opacity(item.isRunning ? 1 : 0)
+        case .pill:
+            Capsule(style: .continuous)
+                .fill(color)
+                .frame(width: item.isActive ? 14 : 8, height: 3.5)
+                .shadow(color: glow, radius: 3)
+                .opacity(item.isRunning ? 1 : 0)
+                .animation(.easeInOut(duration: 0.18), value: item.isActive)
+        case .none:
+            Color.clear
+                .frame(width: 4, height: 2)
         }
     }
 }

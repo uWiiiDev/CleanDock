@@ -16,6 +16,14 @@ struct DockBarView: View {
         dockManager.iconSize
     }
 
+    private var theme: DockTheme {
+        dockManager.theme
+    }
+
+    private var dockShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: theme.cornerRadius, style: .continuous)
+    }
+
     var body: some View {
         HStack(spacing: 6) {
             if allItems.isEmpty {
@@ -34,20 +42,32 @@ struct DockBarView: View {
                 }
             }
         }
-        .padding(.horizontal, DockLayout.barHorizontalPadding)
+        .padding(.horizontal, theme.horizontalPadding)
         .padding(.vertical, DockLayout.barVerticalPadding)
         .background {
-            VisualEffectView(material: .hudWindow, blendingMode: .behindWindow, state: .active)
-                .clipShape(RoundedRectangle(cornerRadius: DockLayout.cornerRadius, style: .continuous))
+            ZStack {
+                if theme.usesVisualEffect {
+                    VisualEffectView(
+                        material: theme.visualEffectMaterial,
+                        blendingMode: .behindWindow,
+                        state: .active,
+                        appearanceName: theme.forcedAppearance
+                    )
+                }
+                theme.backgroundTintGradient
+            }
+            .clipShape(dockShape)
         }
         .overlay {
-            RoundedRectangle(cornerRadius: DockLayout.cornerRadius, style: .continuous)
-                .strokeBorder(
-                    interaction.isDockDropTargeted ? Color.accentColor.opacity(0.85) : Color.white.opacity(0.22),
-                    lineWidth: interaction.isDockDropTargeted ? 2 : 0.75
-                )
+            if interaction.isDockDropTargeted {
+                dockShape
+                    .strokeBorder(Color.accentColor.opacity(0.85), lineWidth: 2)
+            } else {
+                dockShape
+                    .strokeBorder(theme.borderGradient, lineWidth: theme.borderLineWidth)
+            }
         }
-        .shadow(color: .black.opacity(0.28), radius: 14, x: 0, y: 6)
+        .shadow(color: theme.shadowColor, radius: theme.shadowRadius, x: 0, y: 6)
         .contextMenu {
             Button("CleanDock-Einstellungen…") {
                 onOpenSettings()
@@ -70,6 +90,7 @@ struct DockBarView: View {
             }
         }
         .animation(.spring(response: 0.28, dampingFraction: 0.8), value: allItems.map(\.id))
+        .animation(.easeInOut(duration: 0.18), value: theme)
         .animation(.easeInOut(duration: 0.16), value: interaction.isDockDropTargeted)
         .padding(.top, DockLayout.topHeadroom(for: iconSize))
         .padding(.horizontal, DockLayout.sidePadding)
@@ -81,10 +102,10 @@ struct DockBarView: View {
         HStack(spacing: 8) {
             Image(systemName: "plus.app")
                 .font(.system(size: 16, weight: .medium))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme == .frostedLight ? Color.black.opacity(0.6) : Color.secondary)
             Text("Apps hierher ziehen")
                 .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme == .frostedLight ? Color.black.opacity(0.65) : Color.secondary)
         }
         .padding(.horizontal, 12)
         .frame(height: iconSize + 8)
@@ -92,7 +113,7 @@ struct DockBarView: View {
 
     private var dividerView: some View {
         RoundedRectangle(cornerRadius: 0.5)
-            .fill(Color.primary.opacity(0.22))
+            .fill(theme.dividerColor)
             .frame(width: 1, height: max(24, iconSize * 0.72))
             .padding(.horizontal, 5)
             .padding(.bottom, 6)
@@ -111,6 +132,8 @@ struct DockBarView: View {
         DockIconView(
             item: item,
             iconSize: iconSize,
+            theme: theme,
+            indicatorStyle: dockManager.indicatorStyle,
             scale: scale,
             liftOffset: lift,
             isHovered: interaction.hoveredItemID == item.id,
@@ -132,20 +155,22 @@ struct DockBarView: View {
 
     private func scaleForIcon(at index: Int, hoveredIndex: Int?) -> CGFloat {
         guard let hoveredIndex else { return 1.0 }
+        let style = dockManager.magnificationStyle
         let distance = abs(index - hoveredIndex)
         switch distance {
-        case 0: return 1.28
-        case 1: return 1.12
+        case 0: return style.primaryScale
+        case 1: return style.neighborScale
         default: return 1.0
         }
     }
 
     private func liftForIcon(at index: Int, hoveredIndex: Int?) -> CGFloat {
         guard let hoveredIndex else { return 0 }
+        let style = dockManager.magnificationStyle
         let distance = abs(index - hoveredIndex)
         switch distance {
-        case 0: return -6
-        case 1: return -2
+        case 0: return style.primaryLift
+        case 1: return style.neighborLift
         default: return 0
         }
     }

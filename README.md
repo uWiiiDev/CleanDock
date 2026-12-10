@@ -13,7 +13,8 @@ Eine moderne, minimalistische, native macOS-App (Swift & SwiftUI) als Ersatz-Doc
   - Dateien und Ordner (`public.file-url`) direkt auf ein App-Icon ziehen, um sie über `NSWorkspace.shared.open(_:withApplicationAt:configuration:)` mit der jeweiligen App zu öffnen (inkl. visuellem Highlight).
 - **Rechtsklick-Kontextmenü pro App**: *Im Dock behalten / Aus dem Dock entfernen*, *Beenden* (falls aktiv), *Sofort beenden*.
 - **Darstellung & Verhalten**:
-  - Halbtransparenter macOS-Glas-Hintergrund (`NSVisualEffectView`, Corner Radius 18), sanfte Hover-Vergrößerung, Tooltips und dezente Aktivitäts-Punkte.
+  - **8 kuratierte Dock-Themes** mit visueller Vorschau-Galerie (*macOS Glas*, *Frostig Hell*, *Obsidian*, *Liquid Pill*, *Nordic Frost*, *Neon Cyber*, *Warm Amber*, *Minimal Klar*).
+  - **Aktivitäts-Anzeige** (*Punkt*, *Strich*, *Aus*) und **Hover-Vergrößerung** (*Aus*, *Dezent*, *Stark*) frei wählbar.
   - **Icon-Größe** stufenlos einstellbar (`32–72 px`).
   - **Automatisches Ausblenden** von CleanDock nach einstellbarer Verzögerung (`0,5–15 s`) mit sofortigem Einblenden am unteren Bildschirmrand (auch beim Drag & Drop aus dem Finder).
   - **Autostart nach dem Hochfahren** (nativ via `SMAppService.mainApp` mit LaunchAgent-Fallback).
@@ -24,7 +25,7 @@ Eine moderne, minimalistische, native macOS-App (Swift & SwiftUI) als Ersatz-Doc
 
 ## Installation (Fertiges DMG)
 
-1. Lade `CleanDock-1.0.dmg` aus den [GitHub Releases](https://github.com/uWiiiDev/CleanDock/releases) herunter.
+1. Lade das aktuelle `CleanDock-*.dmg` aus den [GitHub Releases](https://github.com/uWiiiDev/CleanDock/releases) herunter.
 2. Öffne das DMG und ziehe **CleanDock.app** in den Ordner **Applications**.
 3. Starte CleanDock aus dem Programme-Ordner.
 

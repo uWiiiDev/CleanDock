@@ -96,21 +96,25 @@ final class DockPanelController {
             }
             .store(in: &cancellables)
 
-        dockManager.$iconSize
-            .dropFirst()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                DispatchQueue.main.async {
-                    guard let self else { return }
-                    self.updatePanelFrame(animated: false)
-                    // Briefly reveal the dock while adjusting icon size so changes are visible live.
-                    if self.dockManager.autoHideCleanDock {
-                        self.revealDock(animated: true)
-                        self.scheduleAutoHide()
-                    }
+        Publishers.CombineLatest3(
+            dockManager.$iconSize,
+            dockManager.$theme,
+            dockManager.$indicatorStyle
+        )
+        .dropFirst()
+        .receive(on: DispatchQueue.main)
+        .sink { [weak self] _, _, _ in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.updatePanelFrame(animated: false)
+                // Briefly reveal the dock while adjusting appearance so changes are visible live.
+                if self.dockManager.autoHideCleanDock {
+                    self.revealDock(animated: true)
+                    self.scheduleAutoHide()
                 }
             }
-            .store(in: &cancellables)
+        }
+        .store(in: &cancellables)
 
         dockManager.$autoHideCleanDock
             .dropFirst()

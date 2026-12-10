@@ -14,6 +14,9 @@ final class DockManager: ObservableObject {
         static let autoHideDelay = "CleanDock.autoHideDelay"
         static let shrinkStandardDock = "CleanDock.shrinkStandardDock"
         static let standardDockBackup = "CleanDock.standardDockBackup"
+        static let theme = "CleanDock.theme"
+        static let indicatorStyle = "CleanDock.indicatorStyle"
+        static let magnificationStyle = "CleanDock.magnificationStyle"
     }
 
     static let minIconSize: CGFloat = 32
@@ -43,6 +46,21 @@ final class DockManager: ObservableObject {
                 return
             }
             userDefaults.set(Double(clamped), forKey: DefaultsKey.iconSize)
+        }
+    }
+    @Published var theme: DockTheme {
+        didSet {
+            userDefaults.set(theme.rawValue, forKey: DefaultsKey.theme)
+        }
+    }
+    @Published var indicatorStyle: DockIndicatorStyle {
+        didSet {
+            userDefaults.set(indicatorStyle.rawValue, forKey: DefaultsKey.indicatorStyle)
+        }
+    }
+    @Published var magnificationStyle: DockMagnificationStyle {
+        didSet {
+            userDefaults.set(magnificationStyle.rawValue, forKey: DefaultsKey.magnificationStyle)
         }
     }
     @Published var autoHideCleanDock: Bool {
@@ -92,11 +110,17 @@ final class DockManager: ObservableObject {
             DefaultsKey.iconSize: Double(Self.defaultIconSize),
             DefaultsKey.autoHideCleanDock: false,
             DefaultsKey.autoHideDelay: Self.defaultAutoHideDelay,
-            DefaultsKey.shrinkStandardDock: false
+            DefaultsKey.shrinkStandardDock: false,
+            DefaultsKey.theme: DockTheme.macosGlass.rawValue,
+            DefaultsKey.indicatorStyle: DockIndicatorStyle.dot.rawValue,
+            DefaultsKey.magnificationStyle: DockMagnificationStyle.strong.rawValue
         ])
 
         let savedSize = CGFloat(userDefaults.double(forKey: DefaultsKey.iconSize))
         self.iconSize = min(max(savedSize, Self.minIconSize), Self.maxIconSize)
+        self.theme = DockTheme(rawValue: userDefaults.string(forKey: DefaultsKey.theme) ?? "") ?? .macosGlass
+        self.indicatorStyle = DockIndicatorStyle(rawValue: userDefaults.string(forKey: DefaultsKey.indicatorStyle) ?? "") ?? .dot
+        self.magnificationStyle = DockMagnificationStyle(rawValue: userDefaults.string(forKey: DefaultsKey.magnificationStyle) ?? "") ?? .strong
         self.autoHideCleanDock = userDefaults.bool(forKey: DefaultsKey.autoHideCleanDock)
         let savedDelay = userDefaults.double(forKey: DefaultsKey.autoHideDelay)
         self.autoHideDelay = min(max(savedDelay, Self.minAutoHideDelay), Self.maxAutoHideDelay)
