@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CD0100010000000000000001 /* CleanDockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200010000000000000001 /* CleanDockApp.swift */; };
+		CD0100020000000000000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200020000000000000002 /* AppDelegate.swift */; };
+		CD0100030000000000000003 /* DockAppItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200030000000000000003 /* DockAppItem.swift */; };
+		CD0100040000000000000004 /* DockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200040000000000000004 /* DockManager.swift */; };
+		CD0100050000000000000005 /* SystemDockController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200050000000000000005 /* SystemDockController.swift */; };
+		CD0100060000000000000006 /* DropURLResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200060000000000000006 /* DropURLResolver.swift */; };
+		CD0100070000000000000007 /* DockPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200070000000000000007 /* DockPanel.swift */; };
+		CD0100080000000000000008 /* DockPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200080000000000000008 /* DockPanelController.swift */; };
+		CD0100090000000000000009 /* VisualEffectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200090000000000000009 /* VisualEffectView.swift */; };
+		CD0100100000000000000010 /* DockIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200100000000000000010 /* DockIconView.swift */; };
+		CD0100110000000000000011 /* DockBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200110000000000000011 /* DockBarView.swift */; };
+		CD0100120000000000000012 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200120000000000000012 /* SettingsView.swift */; };
+		CD0100130000000000000013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CD0200130000000000000013 /* Assets.xcassets */; };
+		CD0100140000000000000014 /* LoginItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0200160000000000000016 /* LoginItemController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		CD0200000000000000000000 /* CleanDock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CleanDock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD0200010000000000000001 /* CleanDockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanDockApp.swift; sourceTree = "<group>"; };
+		CD0200020000000000000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		CD0200030000000000000003 /* DockAppItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockAppItem.swift; sourceTree = "<group>"; };
+		CD0200040000000000000004 /* DockManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockManager.swift; sourceTree = "<group>"; };
+		CD0200050000000000000005 /* SystemDockController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemDockController.swift; sourceTree = "<group>"; };
+		CD0200060000000000000006 /* DropURLResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropURLResolver.swift; sourceTree = "<group>"; };
+		CD0200070000000000000007 /* DockPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockPanel.swift; sourceTree = "<group>"; };
+		CD0200080000000000000008 /* DockPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockPanelController.swift; sourceTree = "<group>"; };
+		CD0200090000000000000009 /* VisualEffectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualEffectView.swift; sourceTree = "<group>"; };
+		CD0200100000000000000010 /* DockIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockIconView.swift; sourceTree = "<group>"; };
+		CD0200110000000000000011 /* DockBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockBarView.swift; sourceTree = "<group>"; };
+		CD0200120000000000000012 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		CD0200130000000000000013 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CD0200140000000000000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CD0200150000000000000015 /* CleanDock.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CleanDock.entitlements; sourceTree = "<group>"; };
+		CD0200160000000000000016 /* LoginItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CD0300010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CD0400000000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				CD0400010000000000000001 /* CleanDock */,
+				CD0400020000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CD0400010000000000000001 /* CleanDock */ = {
+			isa = PBXGroup;
+			children = (
+				CD0400030000000000000003 /* App */,
+				CD0400040000000000000004 /* Models */,
+				CD0400050000000000000005 /* Services */,
+				CD0400060000000000000006 /* Panel */,
+				CD0400070000000000000007 /* Views */,
+				CD0200130000000000000013 /* Assets.xcassets */,
+				CD0200140000000000000014 /* Info.plist */,
+				CD0200150000000000000015 /* CleanDock.entitlements */,
+			);
+			path = CleanDock;
+			sourceTree = "<group>";
+		};
+		CD0400020000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CD0200000000000000000000 /* CleanDock.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CD0400030000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CD0200010000000000000001 /* CleanDockApp.swift */,
+				CD0200020000000000000002 /* AppDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CD0400040000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CD0200030000000000000003 /* DockAppItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CD0400050000000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				CD0200040000000000000004 /* DockManager.swift */,
+				CD0200050000000000000005 /* SystemDockController.swift */,
+				CD0200060000000000000006 /* DropURLResolver.swift */,
+				CD0200160000000000000016 /* LoginItemController.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CD0400060000000000000006 /* Panel */ = {
+			isa = PBXGroup;
+			children = (
+				CD0200070000000000000007 /* DockPanel.swift */,
+				CD0200080000000000000008 /* DockPanelController.swift */,
+			);
+			path = Panel;
+			sourceTree = "<group>";
+		};
+		CD0400070000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CD0200090000000000000009 /* VisualEffectView.swift */,
+				CD0200100000000000000010 /* DockIconView.swift */,
+				CD0200110000000000000011 /* DockBarView.swift */,
+				CD0200120000000000000012 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CD0500010000000000000001 /* CleanDock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD0800020000000000000002 /* Build configuration list for PBXNativeTarget "CleanDock" */;
+			buildPhases = (
+				CD0600010000000000000001 /* Sources */,
+				CD0300010000000000000001 /* Frameworks */,
+				CD0700010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CleanDock;
+			productName = CleanDock;
+			productReference = CD0200000000000000000000 /* CleanDock.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CD0900010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					CD0500010000000000000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = CD0800010000000000000001 /* Build configuration list for PBXProject "CleanDock" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = CD0400000000000000000000;
+			productRefGroup = CD0400020000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CD0500010000000000000001 /* CleanDock */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CD0700010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD0100130000000000000013 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CD0600010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD0100010000000000000001 /* CleanDockApp.swift in Sources */,
+				CD0100020000000000000002 /* AppDelegate.swift in Sources */,
+				CD0100030000000000000003 /* DockAppItem.swift in Sources */,
+				CD0100040000000000000004 /* DockManager.swift in Sources */,
+				CD0100050000000000000005 /* SystemDockController.swift in Sources */,
+				CD0100060000000000000006 /* DropURLResolver.swift in Sources */,
+				CD0100070000000000000007 /* DockPanel.swift in Sources */,
+				CD0100080000000000000008 /* DockPanelController.swift in Sources */,
+				CD0100090000000000000009 /* VisualEffectView.swift in Sources */,
+				CD0100100000000000000010 /* DockIconView.swift in Sources */,
+				CD0100110000000000000011 /* DockBarView.swift in Sources */,
+				CD0100120000000000000012 /* SettingsView.swift in Sources */,
+				CD0100140000000000000014 /* LoginItemController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		CD1000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_BIT_CAST_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		CD1000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_BIT_CAST_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		CD1000030000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CleanDock/CleanDock.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CleanDock/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleandock.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CD1000040000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CleanDock/CleanDock.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CleanDock/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleandock.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CD0800010000000000000001 /* Build configuration list for PBXProject "CleanDock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD1000010000000000000001 /* Debug */,
+				CD1000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CD0800020000000000000002 /* Build configuration list for PBXNativeTarget "CleanDock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD1000030000000000000003 /* Debug */,
+				CD1000040000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CD0900010000000000000001 /* Project object */;
+}
